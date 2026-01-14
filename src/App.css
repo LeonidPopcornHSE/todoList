@@ -1,0 +1,392 @@
+/* ======= БАЗОВЫЕ СТИЛИ ======= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: rgb(58, 58, 58);
+  background: rgb(219, 219, 219);
+  min-height: 100vh;
+  padding: 10px;
+}
+
+/* ======= ОБЩИЕ СТИЛИ ДЛЯ ВСЕХ УСТРОЙСТВ ======= */
+.App {
+  max-width: 100%;
+  background: rgb(75, 75, 75);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 0 auto;
+  min-height: calc(100vh - 100px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ======= ШАПКА ======= */
+.app-header {
+  background:rgb(86, 131, 255);
+  color: rgb(255, 255, 255);
+  padding: 1rem;
+  text-align: center;
+  font-weight: 1;
+}
+
+/* ======= КОНТРОЛЛЕРЫ ======= */
+.controls-container {
+  padding: 1.5rem;
+  background: rgb(59, 59, 59);
+  align-items: center;
+}
+
+/* Форма добавления */
+.add-todo-form {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 0.75rem 0.75rem 0.75rem;
+  border: 2px solid rgb(49, 49, 49);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: rgb(49, 49, 49);
+  color: rgb(255, 255, 255);
+}
+
+.todo-input:focus {
+  outline: none;
+  border-color: rgb(86, 131, 255);
+}
+
+.add-button {
+  background: rgb(86, 131, 255);
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0.5rem 0.5rem 0.5rem 0.5rem;
+}
+
+.add-button:hover {
+  background-color: rgb(102, 143, 255);
+}
+
+.add-button:active {
+  background-color: rgb(70, 119, 255);
+}
+
+/* Поиск */
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 0.75rem;
+  border: 2px solid rgb(49, 49, 49);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-size: 1rem;
+  background-color: rgb(49, 49, 49);
+  color: rgb(255, 255, 255);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: rgb(86, 131, 255);
+}
+
+.clear-search {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.15rem;
+  background: none;
+  border: none;
+  color: rgb(168, 168, 168);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.clear-search:hover {
+  color: rgb(255, 106, 106);
+}
+
+/* ======= СПИСОК ЗАДАЧ ======= */
+.todo-list-container {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: rgb(108, 116, 124);
+}
+
+.empty-message {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.clear-filter-btn {
+  padding: 0.5rem 1.5rem;
+  background: rgb(108, 117, 125);
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.clear-filter-btn:hover {
+  background: rgb(90, 98, 104);
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Элемент задачи */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgb(59, 59, 59);
+  border: 1px solid rgb(59, 59, 59);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  animation: slideIn 0.3s ease;
+  color:rgb(255, 255, 255);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-item:hover {
+  border-color: rgb(86, 131, 255);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.todo-item.completed {
+  background: rgb(65, 65, 65);
+  opacity: 0.8;
+}
+
+.todo-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  accent-color: rgb(86, 131, 255);
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: rgb(32, 32, 32);
+}
+
+.edit-input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid rgb(86, 131, 255);
+  border-radius: 4px;
+  font-size: 1rem;
+  background:  rgb(58, 58, 58);
+  color: rgb(255, 255, 255);
+}
+
+.edit-button, .delete-button, .save-button, .cancel-button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.4rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  color: rgb(255, 255, 255)
+}
+
+.edit-button:hover {
+  background: rgb(255, 255, 255);
+  color: rgb(86, 131, 255);
+}
+
+.delete-button:hover {
+  background: rgb(255, 255, 255);
+  color: rgb(255, 106, 106);
+}
+
+.save-button:hover {
+  background: rgb(255, 255, 255);
+  color: rgb(76, 175, 80);
+}
+
+.cancel-button:hover {
+  background: rgb(255, 255, 255);
+  color: rgb(255, 145, 0);
+}
+
+/* ======= СТАТИСТИКА ======= */
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  padding: 1rem;
+  background: rgb(59, 59, 59);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: rgb(133, 139, 145);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: rgb(255, 255, 255);
+}
+
+/* ======= ФУТЕР ======= */
+.app-footer {
+  padding: 1rem;
+  text-align: center;
+  background: rgb(86, 131, 255);
+  color: rgb(255, 255, 255);
+  font-size: 0.8rem;
+}
+
+/* ======= АДАПТИВНОСТЬ ======= */
+
+/* Смартфоны (до 600px) */
+@media (max-width: 600px) {
+  .App {
+    border-radius: 0;
+    min-height: 100vh;
+    margin: 0;
+  }
+  
+  .controls-container {
+    padding: 1rem;
+  }
+  
+  .add-todo-form {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .save-button, .cancel-button {
+    order: 4;
+  }
+  
+  .edit-input {
+    order: 2;
+    font-size: 1rem;
+    min-width: 0;
+  }
+  
+  .search-bar {
+    margin-top: 1rem;
+  }
+}
+
+/* Планшеты и компьютеры 800x600 */
+@media (min-width: 601px) and (max-width: 800px) {
+  .App {
+    max-width: 95%;
+    margin: 20px auto;
+  }
+  
+  .app-header h1 {
+    font-size: 1.6rem;
+  }
+  
+  .controls-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  
+  .add-todo-form {
+    margin-bottom: 0;
+  }
+}
+
+/* Компьютеры 1280x720 */
+@media (min-width: 801px) and (max-width: 1280px) {
+  .App {
+    max-width: 800px;
+    margin: 30px auto;
+  }
+  
+  .controls-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+/* Большие экраны 1920x1200+ */
+@media (min-width: 1281px) {
+  .App {
+    max-width: 1000px;
+    margin: 40px auto;
+  }
+  
+  .controls-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  
+  .todo-list {
+    gap: 1rem;
+  }
+  
+  .todo-item {
+    padding: 1.25rem;
+  }
+  
+  .todo-text {
+    font-size: 1.1rem;
+  }
+}
